@@ -94,15 +94,11 @@ pub enum SaltAnions {
 
 impl SaltAnions {
     // Declare all Anions so we can pick from them randomly
-    const ANIONS: [SaltAnions; 12] = [
-        SaltAnions::Phosphate,
+    const ANIONS: [SaltAnions; 8] = [
         SaltAnions::Sulphate,
-        SaltAnions::Sulphide,
-        SaltAnions::Sulphite,
         SaltAnions::Carbonate,
         SaltAnions::Bicarbonate,
         SaltAnions::Nitrate,
-        SaltAnions::Nitrite,
         SaltAnions::Chloride,
         SaltAnions::Bromide,
         SaltAnions::Iodide,
@@ -114,7 +110,7 @@ impl SaltAnions {
         SaltAnions::Sulphate,
         SaltAnions::Bromide,
         SaltAnions::Nitrate,
-        SaltAnions::Phosphate,
+        SaltAnions::Iodide,
     ];
 
     pub fn is_acidic(anion: SaltAnions) -> bool {
