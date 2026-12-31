@@ -1,10 +1,79 @@
+use macroquad::color::Color;
 use macroquad::rand::ChooseRandom;
 
+pub enum IdentifierColors {
+    Blue,
+    Yellow,
+    Red,
+    PaleGreen,
+    Clear,
+    Pink,
+    Orange,
+    Purple,
+}
+
+impl IdentifierColors {
+    pub fn get_rgba(identifier_color : IdentifierColors) -> Color {
+        match identifier_color {
+            IdentifierColors::Blue => Color::from_rgba(59, 119, 212, 255),
+            IdentifierColors::Yellow => Color::from_rgba(242, 201, 76, 255),
+            IdentifierColors::Red => Color::from_rgba(214, 69, 65, 255),
+            IdentifierColors::PaleGreen => Color::from_rgba(153, 201, 143, 255),
+            IdentifierColors::Clear => Color::from_rgba(214, 232, 238, 90),
+            IdentifierColors::Pink => Color::from_rgba(236, 72, 153, 255),
+            IdentifierColors::Orange => Color::from_rgba(239, 134, 54, 255),
+            IdentifierColors::Purple => Color::from_rgba(126, 87, 194, 255),
+
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
 pub enum Identifiers {
     Phenolphthalein,
     MethylOrange,
     BromothymolBlue,
     Litmus
+}
+
+impl Identifiers {
+    const IDENTIFIERS: [Identifiers; 4] = [
+        Identifiers::Phenolphthalein,
+        Identifiers::MethylOrange,
+        Identifiers::BromothymolBlue,
+        Identifiers::Litmus
+    ];
+
+    pub fn random() -> Self {
+        *Self::IDENTIFIERS.choose().unwrap()
+    }
+
+    pub fn get_neutral_color (self) -> IdentifierColors {
+        match self {
+            Identifiers::Phenolphthalein => IdentifierColors::Clear,
+            Identifiers::MethylOrange => IdentifierColors::Orange,
+            Identifiers::BromothymolBlue => IdentifierColors::PaleGreen,
+            Identifiers::Litmus => IdentifierColors::Purple,
+        }
+    }
+
+    pub fn get_acidic_color (self) -> IdentifierColors {
+        match self {
+            Identifiers::Phenolphthalein => IdentifierColors::Clear,
+            Identifiers::MethylOrange => IdentifierColors::Red,
+            Identifiers::BromothymolBlue => IdentifierColors::Yellow,
+            Identifiers::Litmus => IdentifierColors::Red
+        }
+    }
+
+    pub fn get_basic_color (self) -> IdentifierColors {
+        match self {
+            Identifiers::Phenolphthalein => IdentifierColors::Pink,
+            Identifiers::MethylOrange => IdentifierColors::Yellow,
+            Identifiers::BromothymolBlue => IdentifierColors::Blue,
+            Identifiers::Litmus => IdentifierColors::Blue,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -42,11 +111,12 @@ impl SaltAnions {
 
     pub fn is_acidic(anion: SaltAnions) -> bool {
         match anion {
-            SaltAnions::Hydroxide => false,
-            SaltAnions::Carbonate => false,
-            SaltAnions::Bicarbonate => false,
-            SaltAnions::Sulphide => false,
-            _ => true,
+            SaltAnions::Chloride => true,
+            SaltAnions::Bromide => true,
+            SaltAnions::Iodide => true,
+            SaltAnions::Nitrate => true,
+            SaltAnions::Sulphate => true,
+            _ => false,
         }
     }
 
@@ -84,8 +154,8 @@ impl SaltCations {
         SaltCations::Magnesium
     ];
 
-    pub fn get_valency(anion: SaltCations) -> u32 {
-        match anion {
+    pub fn get_valency(cation: SaltCations) -> u32 {
+        match cation {
             SaltCations::Sodium => 1,
             SaltCations::Potassium => 1,
             _ => 2,
