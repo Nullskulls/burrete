@@ -109,6 +109,14 @@ impl SaltAnions {
         SaltAnions::Hydroxide,
     ];
 
+    const STRONG_ACID_ANIONS: [SaltAnions; 5] = [
+        SaltAnions::Chloride,
+        SaltAnions::Sulphate,
+        SaltAnions::Bromide,
+        SaltAnions::Nitrate,
+        SaltAnions::Phosphate,
+    ];
+
     pub fn is_acidic(anion: SaltAnions) -> bool {
         match anion {
             SaltAnions::Chloride => true,
@@ -117,6 +125,23 @@ impl SaltAnions {
             SaltAnions::Nitrate => true,
             SaltAnions::Sulphate => true,
             _ => false,
+        }
+    }
+
+    pub fn get_molar_mass(self) -> f32 {
+        match self {
+            SaltAnions::Phosphate => 95.0,
+            SaltAnions::Sulphate => 96.0,
+            SaltAnions::Sulphide => 32.0,
+            SaltAnions::Sulphite => 80.0,
+            SaltAnions::Carbonate => 60.0,
+            SaltAnions::Bicarbonate => 61.0,
+            SaltAnions::Nitrate => 62.0,
+            SaltAnions::Nitrite => 46.0,
+            SaltAnions::Chloride => 35.5,
+            SaltAnions::Bromide => 80.0,
+            SaltAnions::Iodide => 127.0,
+            SaltAnions::Hydroxide => 17.0,
         }
     }
 
@@ -133,6 +158,10 @@ impl SaltAnions {
 
     pub fn random() -> Self {
         *Self::ANIONS.choose().unwrap()
+    }
+
+    pub fn random_acidic_anion() -> Self {
+        *Self::STRONG_ACID_ANIONS.choose().unwrap()
     }
 }
 
@@ -159,6 +188,16 @@ impl SaltCations {
             SaltCations::Sodium => 1,
             SaltCations::Potassium => 1,
             _ => 2,
+        }
+    }
+
+    pub fn  get_molar_mass(self) -> f32 {
+        match self {
+            SaltCations::Sodium => 23.0,
+            SaltCations::Potassium => 39.0,
+            SaltCations::Calcium => 40.0,
+            SaltCations::Barium => 137.0,
+            SaltCations::Magnesium => 24.0,
         }
     }
 
