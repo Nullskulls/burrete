@@ -13,8 +13,8 @@ pub enum IdentifierColors {
 }
 
 impl IdentifierColors {
-    pub fn get_rgba(identifier_color : IdentifierColors) -> Color {
-        match identifier_color {
+    pub fn get_rgba(self) -> Color {
+        match self {
             IdentifierColors::Blue => Color::from_rgba(59, 119, 212, 255),
             IdentifierColors::Yellow => Color::from_rgba(242, 201, 76, 255),
             IdentifierColors::Red => Color::from_rgba(214, 69, 65, 255),
@@ -113,8 +113,8 @@ impl SaltAnions {
         SaltAnions::Iodide,
     ];
 
-    pub fn is_acidic(anion: SaltAnions) -> bool {
-        match anion {
+    pub fn is_acidic(self) -> bool {
+        match self {
             SaltAnions::Chloride => true,
             SaltAnions::Bromide => true,
             SaltAnions::Iodide => true,
@@ -141,8 +141,8 @@ impl SaltAnions {
         }
     }
 
-    pub fn get_valency(anion: SaltAnions) -> u32 {
-        match anion {
+    pub fn get_valency(self) -> u32 {
+        match self {
             SaltAnions::Phosphate => 3,
             SaltAnions::Sulphate => 2,
             SaltAnions::Sulphide => 2,
@@ -179,8 +179,8 @@ impl SaltCations {
         SaltCations::Magnesium
     ];
 
-    pub fn get_valency(cation: SaltCations) -> u32 {
-        match cation {
+    pub fn get_valency(self) -> u32 {
+        match self {
             SaltCations::Sodium => 1,
             SaltCations::Potassium => 1,
             _ => 2,
