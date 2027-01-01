@@ -216,3 +216,24 @@ impl Salt {
         }
     }
 }
+
+#[derive(Debug, Clone, Copy)]
+pub struct Titrant {
+    pub anion: SaltAnions,
+    pub cation: SaltCations,
+}
+
+
+//TODO: Make sure you can't roll a non soluble titrant (P3)
+impl Titrant {
+    pub fn new(salt: Salt) -> Self {
+        Self {
+            cation: SaltCations::random(),
+            anion : if salt.anion.is_acidic() {
+                SaltAnions::Hydroxide
+            } else {
+                SaltAnions::random_acidic_anion()
+            }
+        }
+    }
+}
