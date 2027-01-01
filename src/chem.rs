@@ -213,9 +213,14 @@ pub struct Salt {
 
 impl Salt {
     pub fn new() -> Self {
+        let rolled_anion = SaltAnions::random();
         Self {
-            cation: SaltCations::random(),
-            anion: SaltAnions::random(),
+            anion: rolled_anion,
+            cation: if rolled_anion.is_acidic() {
+                SaltCations::Hydrogen
+            } else {
+                SaltCations::random()
+            }
         }
     }
 }
