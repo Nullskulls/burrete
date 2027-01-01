@@ -2,6 +2,15 @@ use crate::chem::*;
 use macroquad::color::Color;
 
 const EGGSHELL: Color = Color::from_rgba(240, 234, 214, 255); // probably too dark
+const STARTER_SALT: Compound = Compound {
+    cation: CompoundCations::Sodium,
+    anion: CompoundAnions::Hydroxide,
+};
+const STARTER_TITRANT: Compound = Compound {
+    cation: CompoundCations::Hydrogen,
+    anion: CompoundAnions::Chloride,
+};
+
 
 #[derive(Debug, Clone, Copy)]
 enum Screen{
@@ -23,16 +32,6 @@ struct Canvas  {
 }
 impl Canvas {
  pub fn new() -> Self {
-     let starter_salt = Compound {
-         cation: CompoundCations::Sodium,
-         anion: CompoundAnions::Hydroxide,
-     };
-
-     let starter_titrant = Compound {
-         cation: CompoundCations::Hydrogen,
-         anion: CompoundAnions::Chloride,
-     };
-
     Self {
         game_over: false,
         is_tutorial_passed: false,
@@ -40,8 +39,8 @@ impl Canvas {
         identifier: Identifiers::Phenolphthalein,
         burette_start: 0.0,
         burette_used: 0.0,
-        salt: starter_salt,
-        titrant: starter_titrant,
+        salt: STARTER_SALT,
+        titrant: STARTER_TITRANT,
         current_level: 0,
     }
  }
