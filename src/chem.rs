@@ -77,7 +77,7 @@ impl Identifiers {
 }
 
 #[derive(Debug, Clone, Copy)]
-pub enum SaltAnions {
+pub enum CompoundAnions {
     Phosphate,
     Sulphate,
     Sulphide,
@@ -92,62 +92,62 @@ pub enum SaltAnions {
     Hydroxide,
 }
 
-impl SaltAnions {
+impl CompoundAnions {
     // Declare all Anions so we can pick from them randomly
-    const ANIONS: [SaltAnions; 8] = [
-        SaltAnions::Sulphate,
-        SaltAnions::Carbonate,
-        SaltAnions::Bicarbonate,
-        SaltAnions::Nitrate,
-        SaltAnions::Chloride,
-        SaltAnions::Bromide,
-        SaltAnions::Iodide,
-        SaltAnions::Hydroxide,
+    const ANIONS: [CompoundAnions; 8] = [
+        CompoundAnions::Sulphate,
+        CompoundAnions::Carbonate,
+        CompoundAnions::Bicarbonate,
+        CompoundAnions::Nitrate,
+        CompoundAnions::Chloride,
+        CompoundAnions::Bromide,
+        CompoundAnions::Iodide,
+        CompoundAnions::Hydroxide,
     ];
 
-    const STRONG_ACID_ANIONS: [SaltAnions; 5] = [
-        SaltAnions::Chloride,
-        SaltAnions::Sulphate,
-        SaltAnions::Bromide,
-        SaltAnions::Nitrate,
-        SaltAnions::Iodide,
+    const STRONG_ACID_ANIONS: [CompoundAnions; 5] = [
+        CompoundAnions::Chloride,
+        CompoundAnions::Sulphate,
+        CompoundAnions::Bromide,
+        CompoundAnions::Nitrate,
+        CompoundAnions::Iodide,
     ];
 
     pub fn is_acidic(self) -> bool {
         match self {
-            SaltAnions::Chloride => true,
-            SaltAnions::Bromide => true,
-            SaltAnions::Iodide => true,
-            SaltAnions::Nitrate => true,
-            SaltAnions::Sulphate => true,
+            CompoundAnions::Chloride => true,
+            CompoundAnions::Bromide => true,
+            CompoundAnions::Iodide => true,
+            CompoundAnions::Nitrate => true,
+            CompoundAnions::Sulphate => true,
             _ => false,
         }
     }
 
     pub fn get_molar_mass(self) -> f32 {
         match self {
-            SaltAnions::Phosphate => 95.0,
-            SaltAnions::Sulphate => 96.0,
-            SaltAnions::Sulphide => 32.0,
-            SaltAnions::Sulphite => 80.0,
-            SaltAnions::Carbonate => 60.0,
-            SaltAnions::Bicarbonate => 61.0,
-            SaltAnions::Nitrate => 62.0,
-            SaltAnions::Nitrite => 46.0,
-            SaltAnions::Chloride => 35.5,
-            SaltAnions::Bromide => 80.0,
-            SaltAnions::Iodide => 127.0,
-            SaltAnions::Hydroxide => 17.0,
+            CompoundAnions::Phosphate => 95.0,
+            CompoundAnions::Sulphate => 96.0,
+            CompoundAnions::Sulphide => 32.0,
+            CompoundAnions::Sulphite => 80.0,
+            CompoundAnions::Carbonate => 60.0,
+            CompoundAnions::Bicarbonate => 61.0,
+            CompoundAnions::Nitrate => 62.0,
+            CompoundAnions::Nitrite => 46.0,
+            CompoundAnions::Chloride => 35.5,
+            CompoundAnions::Bromide => 80.0,
+            CompoundAnions::Iodide => 127.0,
+            CompoundAnions::Hydroxide => 17.0,
         }
     }
 
     pub fn get_valency(self) -> u32 {
         match self {
-            SaltAnions::Phosphate => 3,
-            SaltAnions::Sulphate => 2,
-            SaltAnions::Sulphide => 2,
-            SaltAnions::Sulphite => 2,
-            SaltAnions::Carbonate => 2,
+            CompoundAnions::Phosphate => 3,
+            CompoundAnions::Sulphate => 2,
+            CompoundAnions::Sulphide => 2,
+            CompoundAnions::Sulphite => 2,
+            CompoundAnions::Carbonate => 2,
             _ => 1,
         }
     }
@@ -162,35 +162,35 @@ impl SaltAnions {
 }
 
 #[derive(Debug, Clone, Copy)]
-pub enum SaltCations {
+pub enum CompoundCations {
     Sodium,
     Potassium,
     Barium,
     Hydrogen,
 }
 
-impl SaltCations {
-    const CATIONS: [SaltCations; 3] = [
-        SaltCations::Sodium,
-        SaltCations::Potassium,
-        SaltCations::Barium,
+impl CompoundCations {
+    const CATIONS: [CompoundCations; 3] = [
+        CompoundCations::Sodium,
+        CompoundCations::Potassium,
+        CompoundCations::Barium,
     ];
 
     pub fn get_valency(self) -> u32 {
         match self {
-            SaltCations::Sodium => 1,
-            SaltCations::Potassium => 1,
-            SaltCations::Hydrogen => 1,
-            _ => 2,
+            CompoundCations::Sodium => 1,
+            CompoundCations::Potassium => 1,
+            CompoundCations::Hydrogen => 1,
+            CompoundCations::Barium => 2,
         }
     }
 
     pub fn  get_molar_mass(self) -> f32 {
         match self {
-            SaltCations::Sodium => 23.0,
-            SaltCations::Potassium => 39.0,
-            SaltCations::Barium => 137.0,
-            _ => 1.0,
+            CompoundCations::Sodium => 23.0,
+            CompoundCations::Potassium => 39.0,
+            CompoundCations::Barium => 137.0,
+            CompoundCations::Hydrogen => 1.0,
         }
     }
 
@@ -200,44 +200,62 @@ impl SaltCations {
 }
 
 #[derive(Debug, Clone, Copy)]
-pub struct Salt {
-    pub cation: SaltCations,
-    pub anion: SaltAnions,
+pub struct Compound {
+    pub cation: CompoundCations,
+    pub anion: CompoundAnions,
 }
 
-impl Salt {
+impl Compound {
     pub fn new() -> Self {
-        let rolled_anion = SaltAnions::random();
+        let rolled_anion = CompoundAnions::random();
+        let rolled_cation = if rolled_anion.is_acidic() {
+            CompoundCations::Hydrogen
+        } else {
+            CompoundCations::random()
+        };
+
         Self {
+            cation: rolled_cation,
             anion: rolled_anion,
-            cation: if rolled_anion.is_acidic() {
-                SaltCations::Hydrogen
-            } else {
-                SaltCations::random()
-            }
+        }
+    }
+    
+    pub fn get_anion_count(self) -> u32 {
+        if self.cation.get_valency() != self.anion.get_valency() {
+            self.cation.get_valency()
+        } else {
+            1
+        }
+    }
+    
+    pub fn get_cation_count(self) -> u32 {
+        if self.cation.get_valency() != self.anion.get_valency() {
+            self.anion.get_valency()
+        } else {
+            1
         }
     }
 }
 
 #[derive(Debug, Clone, Copy)]
 pub struct Titrant {
-    pub anion: SaltAnions,
-    pub cation: SaltCations,
+    pub anion: CompoundAnions,
+    pub cation: CompoundCations,
 }
 
 
 //TODO: Make sure you can't roll a non soluble titrant (P3)
 impl Titrant {
-    pub fn new(salt: Salt) -> Self {
-        if salt.anion.is_acidic() {
+    pub fn new(compound: Compound) -> Self {
+        if compound.anion.is_acidic() {
             Self {
-                anion: SaltAnions::Hydroxide,
-                cation: SaltCations::random()
+                anion: CompoundAnions::Hydroxide,
+                cation: CompoundCations::random()
             }
         } else {
             Self {
-                anion: SaltAnions::random_acidic_anion(),
-                cation: SaltCations::Hydrogen
+                anion: CompoundAnions::random_acidic_anion(),
+                cation: CompoundCations::Hydrogen
             }
         }
     }

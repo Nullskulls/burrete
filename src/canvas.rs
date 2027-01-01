@@ -14,7 +14,7 @@ struct Canvas  {
     game_over: bool,
     is_tutorial_passed: bool,
     showing: Screen,
-    salt: Salt,
+    salt: Compound,
     identifier: Identifiers,
     titrant: Titrant,
     burette_start: f32,
@@ -23,14 +23,14 @@ struct Canvas  {
 }
 impl Canvas {
  pub fn new() -> Self {
-     let starter_salt = Salt {
-         cation: SaltCations::Sodium,
-         anion: SaltAnions::Hydroxide,
+     let starter_salt = Compound {
+         cation: CompoundCations::Sodium,
+         anion: CompoundAnions::Hydroxide,
      };
 
      let starter_titrant = Titrant {
-         cation: SaltCations::Hydrogen,
-         anion: SaltAnions::Chloride,
+         cation: CompoundCations::Hydrogen,
+         anion: CompoundAnions::Chloride,
      };
 
     Self {
