@@ -184,6 +184,7 @@ impl SaltCations {
         match self {
             SaltCations::Sodium => 1,
             SaltCations::Potassium => 1,
+            SaltCations::Hydrogen => 1,
             _ => 2,
         }
     }
