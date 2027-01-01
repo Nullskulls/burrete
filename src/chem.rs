@@ -230,12 +230,15 @@ pub struct Titrant {
 //TODO: Make sure you can't roll a non soluble titrant (P3)
 impl Titrant {
     pub fn new(salt: Salt) -> Self {
-        Self {
-            cation: SaltCations::random(),
-            anion : if salt.anion.is_acidic() {
-                SaltAnions::Hydroxide
-            } else {
-                SaltAnions::random_acidic_anion()
+        if salt.anion.is_acidic() {
+            Self {
+                anion: SaltAnions::Hydroxide,
+                cation: SaltCations::random()
+            }
+        } else {
+            Self {
+                anion: SaltAnions::random_acidic_anion(),
+                cation: SaltCations::Hydrogen
             }
         }
     }
