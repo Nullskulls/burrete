@@ -220,7 +220,6 @@ impl Compound {
         }
     }
 
-    //TODO: Make sure you can't roll a non soluble titrant (P3)
     pub fn new_titrant (salt: Compound) -> Self {
         if salt.anion.is_acidic() {
             Self {
@@ -233,7 +232,7 @@ impl Compound {
                 cation: CompoundCations::Hydrogen
             }
         }
-    
+
     }
     
     pub fn get_anion_count(self) -> u32 {
