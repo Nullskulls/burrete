@@ -25,12 +25,12 @@ impl Canvas {
  pub fn new() -> Self {
      let starter_salt = Salt {
          cation: SaltCations::Sodium,
-         anion: SaltAnions::Chloride,
+         anion: SaltAnions::Hydroxide,
      };
 
      let starter_titrant = Titrant {
-         cation: SaltCations::Potassium,
-         anion: SaltAnions::Hydroxide,
+         cation: SaltCations::Hydrogen,
+         anion: SaltAnions::Chloride,
      };
 
     Self {

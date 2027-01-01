@@ -168,6 +168,7 @@ pub enum SaltCations {
     Calcium,
     Barium,
     Magnesium,
+    Hydrogen,
 }
 
 impl SaltCations {
@@ -194,6 +195,7 @@ impl SaltCations {
             SaltCations::Calcium => 40.0,
             SaltCations::Barium => 137.0,
             SaltCations::Magnesium => 24.0,
+            _ => 1.0,
         }
     }
 
