@@ -219,6 +219,22 @@ impl Compound {
             anion: rolled_anion,
         }
     }
+
+    //TODO: Make sure you can't roll a non soluble titrant (P3)
+    pub fn new_titrant (salt: Compound) -> Self {
+        if salt.anion.is_acidic() {
+            Self {
+                anion: CompoundAnions::Hydroxide,
+                cation: CompoundCations::random()
+            }
+        } else {
+            Self {
+                anion: CompoundAnions::random_acidic_anion(),
+                cation: CompoundCations::Hydrogen
+            }
+        }
+    
+    }
     
     pub fn get_anion_count(self) -> u32 {
         if self.cation.get_valency() != self.anion.get_valency() {
@@ -233,30 +249,6 @@ impl Compound {
             self.anion.get_valency()
         } else {
             1
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy)]
-pub struct Titrant {
-    pub anion: CompoundAnions,
-    pub cation: CompoundCations,
-}
-
-
-//TODO: Make sure you can't roll a non soluble titrant (P3)
-impl Titrant {
-    pub fn new(compound: Compound) -> Self {
-        if compound.anion.is_acidic() {
-            Self {
-                anion: CompoundAnions::Hydroxide,
-                cation: CompoundCations::random()
-            }
-        } else {
-            Self {
-                anion: CompoundAnions::random_acidic_anion(),
-                cation: CompoundCations::Hydrogen
-            }
         }
     }
 }

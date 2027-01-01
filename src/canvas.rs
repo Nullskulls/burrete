@@ -16,7 +16,7 @@ struct Canvas  {
     showing: Screen,
     salt: Compound,
     identifier: Identifiers,
-    titrant: Titrant,
+    titrant: Compound,
     burette_start: f32,
     burette_used: f32,
     current_level: u32,
@@ -28,7 +28,7 @@ impl Canvas {
          anion: CompoundAnions::Hydroxide,
      };
 
-     let starter_titrant = Titrant {
+     let starter_titrant = Compound {
          cation: CompoundCations::Hydrogen,
          anion: CompoundAnions::Chloride,
      };
