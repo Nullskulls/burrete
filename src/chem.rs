@@ -165,19 +165,15 @@ impl SaltAnions {
 pub enum SaltCations {
     Sodium,
     Potassium,
-    Calcium,
     Barium,
-    Magnesium,
     Hydrogen,
 }
 
 impl SaltCations {
-    const CATIONS: [SaltCations; 5] = [
+    const CATIONS: [SaltCations; 3] = [
         SaltCations::Sodium,
         SaltCations::Potassium,
-        SaltCations::Calcium,
         SaltCations::Barium,
-        SaltCations::Magnesium
     ];
 
     pub fn get_valency(self) -> u32 {
@@ -193,9 +189,7 @@ impl SaltCations {
         match self {
             SaltCations::Sodium => 23.0,
             SaltCations::Potassium => 39.0,
-            SaltCations::Calcium => 40.0,
             SaltCations::Barium => 137.0,
-            SaltCations::Magnesium => 24.0,
             _ => 1.0,
         }
     }
