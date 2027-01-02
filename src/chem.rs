@@ -294,14 +294,14 @@ impl fmt::Display for CompoundAnions {
             CompoundAnions::Bromide => write!(f, "Br"),
             CompoundAnions::Iodide => write!(f, "I"),
             CompoundAnions::Hydroxide => write!(f, "OH"),
-            CompoundAnions::Sulphate => write!(f, "SO4"),
-            CompoundAnions::Sulphite => write!(f, "SO3"),
+            CompoundAnions::Sulphate => write!(f, "SO₄"),
+            CompoundAnions::Sulphite => write!(f, "SO₃"),
             CompoundAnions::Sulphide => write!(f, "S"),
-            CompoundAnions::Phosphate => write!(f, "PO4"),
-            CompoundAnions::Carbonate => write!(f, "CO3"),
-            CompoundAnions::Bicarbonate => write!(f, "HCO3"),
-            CompoundAnions::Nitrate => write!(f, "NO3"),
-            CompoundAnions::Nitrite => write!(f, "NO2"),
+            CompoundAnions::Phosphate => write!(f, "PO₄"),
+            CompoundAnions::Carbonate => write!(f, "CO₃"),
+            CompoundAnions::Bicarbonate => write!(f, "HCO₃"),
+            CompoundAnions::Nitrate => write!(f, "NO₃"),
+            CompoundAnions::Nitrite => write!(f, "NO₂"),
         }
     }
 }
