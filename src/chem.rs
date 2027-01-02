@@ -1,6 +1,11 @@
 use macroquad::color::Color;
-use macroquad::rand::ChooseRandom;
+use macroquad::rand::{ChooseRandom, gen_range};
 use std::fmt;
+
+pub const BURETTE_CAPACITY: f32 = 50.0;
+pub const MAX_BURETTE_START: f32 = 5.0;
+pub const MIN_NEEDED: f32 = 10.0;
+pub const MAX_NEEDED: f32 = BURETTE_CAPACITY - MAX_BURETTE_START; // 45
 
 pub enum IdentifierColors {
     Blue,
@@ -24,7 +29,6 @@ impl IdentifierColors {
             IdentifierColors::Pink => Color::from_rgba(236, 72, 153, 255),
             IdentifierColors::Orange => Color::from_rgba(239, 134, 54, 255),
             IdentifierColors::Purple => Color::from_rgba(126, 87, 194, 255),
-
         }
     }
 }
@@ -34,7 +38,7 @@ pub enum Identifiers {
     Phenolphthalein,
     MethylOrange,
     BromothymolBlue,
-    Litmus
+    Litmus,
 }
 
 impl Identifiers {
@@ -42,14 +46,14 @@ impl Identifiers {
         Identifiers::Phenolphthalein,
         Identifiers::MethylOrange,
         Identifiers::BromothymolBlue,
-        Identifiers::Litmus
+        Identifiers::Litmus,
     ];
 
     pub fn random() -> Self {
         *Self::IDENTIFIERS.choose().unwrap()
     }
 
-    pub fn get_neutral_color (self) -> IdentifierColors {
+    pub fn get_neutral_color(self) -> IdentifierColors {
         match self {
             Identifiers::Phenolphthalein => IdentifierColors::Clear,
             Identifiers::MethylOrange => IdentifierColors::Orange,
@@ -58,16 +62,16 @@ impl Identifiers {
         }
     }
 
-    pub fn get_acidic_color (self) -> IdentifierColors {
+    pub fn get_acidic_color(self) -> IdentifierColors {
         match self {
             Identifiers::Phenolphthalein => IdentifierColors::Clear,
             Identifiers::MethylOrange => IdentifierColors::Red,
             Identifiers::BromothymolBlue => IdentifierColors::Yellow,
-            Identifiers::Litmus => IdentifierColors::Red
+            Identifiers::Litmus => IdentifierColors::Red,
         }
     }
 
-    pub fn get_basic_color (self) -> IdentifierColors {
+    pub fn get_basic_color(self) -> IdentifierColors {
         match self {
             Identifiers::Phenolphthalein => IdentifierColors::Pink,
             Identifiers::MethylOrange => IdentifierColors::Yellow,
@@ -153,7 +157,7 @@ impl CompoundAnions {
         }
     }
 
-    pub fn is_compound (self) -> bool {
+    pub fn is_compound(self) -> bool {
         match self {
             CompoundAnions::Phosphate => true,
             CompoundAnions::Sulphate => true,
@@ -164,7 +168,6 @@ impl CompoundAnions {
             CompoundAnions::Carbonate => true,
             CompoundAnions::Hydroxide => true,
             _ => false,
-
         }
     }
 
@@ -201,7 +204,7 @@ impl CompoundCations {
         }
     }
 
-    pub fn  get_molar_mass(self) -> f32 {
+    pub fn get_molar_mass(self) -> f32 {
         match self {
             CompoundCations::Sodium => 23.0,
             CompoundCations::Potassium => 39.0,
@@ -236,19 +239,18 @@ impl Compound {
         }
     }
 
-    pub fn new_titrant (salt: Compound) -> Self {
+    pub fn new_titrant(salt: Compound) -> Self {
         if salt.anion.is_acidic() {
             Self {
                 anion: CompoundAnions::Hydroxide,
-                cation: CompoundCations::random()
+                cation: CompoundCations::random(),
             }
         } else {
             Self {
                 anion: CompoundAnions::random_acidic_anion(),
-                cation: CompoundCations::Hydrogen
+                cation: CompoundCations::Hydrogen,
             }
         }
-
     }
 
     pub fn get_hydrogen_count(self) -> u32 {
@@ -260,9 +262,10 @@ impl Compound {
     }
 
     pub fn get_molar_mass(self) -> f32 {
-        self.cation.get_molar_mass()*self.get_cation_count() as f32 + self.anion.get_molar_mass()*self.get_anion_count() as f32
+        self.cation.get_molar_mass() * self.get_cation_count() as f32
+            + self.anion.get_molar_mass() * self.get_anion_count() as f32
     }
-    
+
     pub fn get_anion_count(self) -> u32 {
         if self.cation.get_valency() != self.anion.get_valency() {
             self.cation.get_valency()
@@ -270,7 +273,7 @@ impl Compound {
             1
         }
     }
-    
+
     pub fn get_cation_count(self) -> u32 {
         if self.cation.get_valency() != self.anion.get_valency() {
             self.anion.get_valency()
@@ -338,5 +341,51 @@ impl fmt::Display for Compound {
         }
 
         Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Solution {
+    pub compound: Compound,
+    pub volume: f32,
+    pub molarity: f32,
+}
+
+impl Solution {
+    pub fn total_h(self) -> f32 {
+        self.molarity * self.volume * self.compound.get_hydrogen_count() as f32
+    }
+    pub fn titration_volume_needed(self, titrant: Solution) -> f32 {
+        self.total_h() / titrant.molarity * titrant.compound.get_hydrogen_count() as f32
+    }
+
+    pub fn roll_salt() -> Self {
+        Self {
+            compound: Compound::new_salt(),
+            molarity: gen_range(5, 21) as f32 / 100.0,
+            volume: gen_range(2, 6) as f32 * 5.0,
+        }
+    }
+
+    pub fn roll_titrant_molarity(titrant: Compound, flask: Solution) -> f32 {
+        let titrant_h = titrant.get_hydrogen_count() as f32;
+        let cap = if titrant.cation == CompoundCations::Barium {
+            20
+        } else {
+            50
+        };
+
+        let floor = (flask.total_h() / (MAX_NEEDED * titrant_h) * 100.0).ceil() as u32;
+        let ceil = (flask.total_h() / (MIN_NEEDED * titrant_h)).floor() as u32;
+        gen_range(floor, ceil.min(cap) + 1) as f32 / 100.0
+    }
+
+    pub fn roll_titrant(flask: Solution) -> Self {
+        let titrant_compound = Compound::new_titrant(flask.compound);
+        Self {
+            compound: titrant_compound,
+            molarity: Self::roll_titrant_molarity(titrant_compound, flask),
+            volume: BURETTE_CAPACITY,
+        }
     }
 }

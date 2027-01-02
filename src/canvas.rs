@@ -11,15 +11,14 @@ const STARTER_TITRANT: Compound = Compound {
     anion: CompoundAnions::Chloride,
 };
 
-
 #[derive(Debug, Clone, Copy)]
-enum Screen{
+enum Screen {
     Question,
     Practical,
 }
 
 #[derive(Debug, Clone, Copy)]
-struct Canvas  {
+struct Canvas {
     game_over: bool,
     is_tutorial_passed: bool,
     showing: Screen,
@@ -43,5 +42,5 @@ impl Canvas {
             titrant: STARTER_TITRANT,
             current_level: 0,
         }
-     }
+    }
 }
