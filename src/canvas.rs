@@ -31,17 +31,17 @@ struct Canvas  {
     current_level: u32,
 }
 impl Canvas {
- pub fn new() -> Self {
-    Self {
-        game_over: false,
-        is_tutorial_passed: false,
-        showing: Screen::Question,
-        identifier: Identifiers::Phenolphthalein,
-        burette_start: 0.0,
-        burette_used: 0.0,
-        salt: STARTER_SALT,
-        titrant: STARTER_TITRANT,
-        current_level: 0,
-    }
- }
+    pub fn new() -> Self {
+        Self {
+            game_over: false,
+            is_tutorial_passed: false,
+            showing: Screen::Question,
+            identifier: Identifiers::Phenolphthalein,
+            burette_start: 0.0,
+            burette_used: 0.0,
+            salt: STARTER_SALT,
+            titrant: STARTER_TITRANT,
+            current_level: 0,
+        }
+     }
 }
