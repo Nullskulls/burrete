@@ -1,5 +1,6 @@
 use macroquad::color::Color;
 use macroquad::rand::ChooseRandom;
+use std::fmt;
 
 pub enum IdentifierColors {
     Blue,
@@ -152,6 +153,21 @@ impl CompoundAnions {
         }
     }
 
+    pub fn is_compound (self) -> bool {
+        match self {
+            CompoundAnions::Phosphate => true,
+            CompoundAnions::Sulphate => true,
+            CompoundAnions::Sulphite => true,
+            CompoundAnions::Nitrite => true,
+            CompoundAnions::Nitrate => true,
+            CompoundAnions::Bicarbonate => true,
+            CompoundAnions::Carbonate => true,
+            CompoundAnions::Hydroxide => true,
+            _ => false,
+
+        }
+    }
+
     pub fn random() -> Self {
         *Self::ANIONS.choose().unwrap()
     }
@@ -206,7 +222,7 @@ pub struct Compound {
 }
 
 impl Compound {
-    pub fn new() -> Self {
+    pub fn new_salt() -> Self {
         let rolled_anion = CompoundAnions::random();
         let rolled_cation = if rolled_anion.is_acidic() {
             CompoundCations::Hydrogen
@@ -234,6 +250,10 @@ impl Compound {
         }
 
     }
+
+    pub fn get_molar_mass(self) -> f32 {
+        self.cation.get_molar_mass()*self.get_cation_count() as f32 + self.anion.get_molar_mass()*self.get_anion_count() as f32
+    }
     
     pub fn get_anion_count(self) -> u32 {
         if self.cation.get_valency() != self.anion.get_valency() {
@@ -249,5 +269,66 @@ impl Compound {
         } else {
             1
         }
+    }
+}
+
+fn subscript(n: u32) -> char {
+    char::from_u32(0x2080 + n).unwrap()
+}
+
+impl fmt::Display for CompoundCations {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            CompoundCations::Sodium => write!(f, "Na"),
+            CompoundCations::Potassium => write!(f, "K"),
+            CompoundCations::Barium => write!(f, "Ba"),
+            CompoundCations::Hydrogen => write!(f, "H"),
+        }
+    }
+}
+
+impl fmt::Display for CompoundAnions {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            CompoundAnions::Chloride => write!(f, "Cl"),
+            CompoundAnions::Bromide => write!(f, "Br"),
+            CompoundAnions::Iodide => write!(f, "I"),
+            CompoundAnions::Hydroxide => write!(f, "OH"),
+            CompoundAnions::Sulphate => write!(f, "SO4"),
+            CompoundAnions::Sulphite => write!(f, "SO3"),
+            CompoundAnions::Sulphide => write!(f, "S"),
+            CompoundAnions::Phosphate => write!(f, "PO4"),
+            CompoundAnions::Carbonate => write!(f, "CO3"),
+            CompoundAnions::Bicarbonate => write!(f, "HCO3"),
+            CompoundAnions::Nitrate => write!(f, "NO3"),
+            CompoundAnions::Nitrite => write!(f, "NO2"),
+        }
+    }
+}
+
+impl fmt::Display for Compound {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let anion_needs_brackets = self.anion.is_compound() && self.get_anion_count() > 1;
+
+        write!(f, "{}", self.cation)?;
+        if self.get_cation_count() > 1 {
+            write!(f, "{}", subscript(self.get_cation_count()))?;
+        }
+
+        if anion_needs_brackets {
+            write!(f, "(")?;
+        }
+
+        write!(f, "{}", self.anion)?;
+
+        if anion_needs_brackets {
+            write!(f, ")")?;
+        }
+
+        if self.get_anion_count() > 1 {
+            write!(f, "{}", subscript(self.get_anion_count()))?;
+        }
+
+        Ok(())
     }
 }
