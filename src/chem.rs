@@ -356,7 +356,7 @@ impl Solution {
         self.molarity * self.volume * self.compound.get_hydrogen_count() as f32
     }
     pub fn titration_volume_needed(self, titrant: Solution) -> f32 {
-        self.total_h() / titrant.molarity * titrant.compound.get_hydrogen_count() as f32
+        self.total_h() / (titrant.molarity * titrant.compound.get_hydrogen_count() as f32)
     }
 
     pub fn roll_salt() -> Self {
@@ -376,7 +376,7 @@ impl Solution {
         };
 
         let floor = (flask.total_h() / (MAX_NEEDED * titrant_h) * 100.0).ceil() as u32;
-        let ceil = (flask.total_h() / (MIN_NEEDED * titrant_h)).floor() as u32;
+        let ceil = (flask.total_h() / (MIN_NEEDED * titrant_h) * 100.0).floor() as u32;
         gen_range(floor, ceil.min(cap) + 1) as f32 / 100.0
     }
 
