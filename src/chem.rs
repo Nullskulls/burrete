@@ -177,7 +177,7 @@ impl CompoundAnions {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CompoundCations {
     Sodium,
     Potassium,
@@ -249,6 +249,14 @@ impl Compound {
             }
         }
 
+    }
+
+    pub fn get_hydrogen_count(self) -> u32 {
+        if self.cation == CompoundCations::Hydrogen {
+            self.cation.get_valency() * self.get_cation_count()
+        } else {
+            self.anion.get_valency() * self.get_anion_count()
+        }
     }
 
     pub fn get_molar_mass(self) -> f32 {
